@@ -1,0 +1,58 @@
+//
+//  main.cpp
+//  uts
+//
+//  Created by fathony on 20/05/26.
+//
+
+#include <iostream>
+using namespace std;
+
+// Function digae ngitung honor lembur
+int hitungLembur(int jamKerja) {
+    int honorLembur = 0;
+
+    if (jamKerja > 8) {
+        int lembur = jamKerja - 8;
+        honorLembur = lembur * 10000;
+    }
+
+    return honorLembur;
+}
+
+int main() {
+
+    int banyakData;
+    string nama;
+    int jamKerja;
+
+    int honorHarian = 80000;
+
+    cout << "Masukkan banyak data pegawai : ";
+    cin >> banyakData;
+
+    for (int i = 1; i <= banyakData; i++) {
+
+        cout << "\nData Pegawai ke-" << i << endl;
+
+        cout << "Masukkan nama pegawai : ";
+        cin >> nama;
+
+        cout << "Masukkan jumlah jam kerja : ";
+        cin >> jamKerja;
+
+        // digae nyelok function lembur
+        int honorLembur = hitungLembur(jamKerja);
+
+        // ngitung totale honor
+        int totalHonor = honorHarian + honorLembur;
+
+        cout << "\nNama Pegawai  : " << nama << endl;
+        cout << "Jam Kerj a     : " << jamKerja << " jam" << endl;
+        cout << "Honor Harian  : Rp. " << honorHarian << endl;
+        cout << "Honor Lembur  : Rp. " << honorLembur << endl;
+        cout << "Total Honor   : Rp. " << totalHonor << endl;
+    }
+
+    return 0;
+}
